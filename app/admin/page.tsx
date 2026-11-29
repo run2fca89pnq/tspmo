@@ -70,11 +70,11 @@ export default function AdminPage() {
       setTitle("");
       setDescription("");
       setPrice("");
-      setMessage("✅ Товар успешно добавлен!");
+      setMessage(" ты сотворил это ");
       loadDesserts();
     } else {
       const err = await res.json();
-      setMessage(`❌ Ошибка: ${err.error || "не удалось добавить"}`);
+      setMessage(`❌ Ошибка: ${err.error || "нет(холи эго)"}`);
     }
   };
 
@@ -110,8 +110,8 @@ export default function AdminPage() {
     <main className="max-w-4xl mx-auto w-full p-6 space-y-8">
       <div className="bg-amber-50 border border-amber-300 p-4 rounded-xl flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
-            👑 Панель администратора
+          <h1 className="text-2xl font-bold text-green-600">
+            читы
           </h1>
           <p className="text-sm text-gray-600">
             Вы вошли как <strong>{session?.user?.name}</strong> (Роль: admin)
@@ -122,7 +122,6 @@ export default function AdminPage() {
         </span>
       </div>
 
-      {/* Форма добавления товара */}
       <form
         onSubmit={handleAdd}
         className="bg-white border p-6 rounded-xl shadow-sm space-y-4"
@@ -134,7 +133,7 @@ export default function AdminPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <input
             type="text"
-            placeholder="Название (например, Кислые червячки)"
+            placeholder="чем это будет"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
@@ -142,7 +141,7 @@ export default function AdminPage() {
           />
           <input
             type="number"
-            placeholder="Цена в ₽ (например, 250)"
+            placeholder="Цена в робуксах"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             required
